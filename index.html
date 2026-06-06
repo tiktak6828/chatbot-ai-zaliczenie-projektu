@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather AI Assistant — Doradca Ubioru do Pogody</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌤️</div>
+                Weather AI Assistant
+            </a>
+            <ul class="nav-links">
+                <li><a href="#chatbot">Chatbot</a></li>
+                <li><a href="#features">Funkcje</a></li>
+                <li><a href="#tech">Technologie</a></li>
+                <li><a href="#github">GitHub</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Przełącz motyw">🌙</button>
+                <button class="nav-cta" onclick="scrollToChat()">🚀 Uruchom Demo</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span>🤖</span> Inteligentny Agent AI
+        </div>
+        <h1>Doradca Ubioru<br>oparty na Pogodzie</h1>
+        <p>Nowoczesny chatbot webowy, który analizuje warunki pogodowe i rekomenduje idealny strój. Opisz pogodę — dostaniesz kompletną stylizację.</p>
+        <div class="hero-buttons">
+            <a href="#chatbot" class="btn-primary">💬 Wypróbuj Chatbota</a>
+            <a href="#github" class="btn-secondary">📁 Repozytorium</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat"><span class="stat-num">7+</span><span class="stat-lbl">Scenariuszy pogodowych</span></div>
+            <div class="hero-stat"><span class="stat-num">100%</span><span class="stat-lbl">Vanilla JS</span></div>
+            <div class="hero-stat"><span class="stat-num">📱</span><span class="stat-lbl">Responsywny</span></div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="chatbot-container">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <img src="assets/bot.png" alt="Bot" class="chat-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-header-info">
+                    <h3>Weather AI Assistant</h3>
+                    <p>Twój osobisty stylista pogodowy</p>
+                </div>
+                <div class="chat-status">
+                    <div class="status-dot"></div>
+                    Online
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="quick-btns" id="quickBtns">
+                <span class="quick-label">Szybki wybór:</span>
+                <button class="quick-btn" onclick="quickSend('Zimno, -5°C, śnieg i wiatr')">❄️ Mróz</button>
+                <button class="quick-btn" onclick="quickSend('Deszczowo, 10°C, silny deszcz')">🌧️ Deszcz</button>
+                <button class="quick-btn" onclick="quickSend('Słonecznie i gorąco, 30°C, upał')">☀️ Upał</button>
+                <button class="quick-btn" onclick="quickSend('Wietrznie, 15°C, pochmurno')">💨 Wiatr</button>
+                <button class="quick-btn" onclick="quickSend('Mgła i wilgoć, 8°C')">🌫️ Mgła</button>
+                <button class="quick-btn" onclick="quickSend('pogoda Warszawa')">🌤️ Live API</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            Cześć! 👋 Jestem <strong>Weather AI Assistant</strong> — Twój inteligentny doradca ubioru.<br><br>
+                            Opisz mi aktualną pogodę (temperaturę, opady, wiatr), a dobiorę dla Ciebie idealną stylizację! 🧥
+                        </div>
+                        <div class="message-time" id="initTime"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <input
+                    type="text"
+                    class="chat-input"
+                    id="chatInput"
+                    placeholder="Opisz pogodę: temperatura, opady, wiatr..."
+                    maxlength="200"
+                >
+                <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()" title="Wyślij">
+                    ➤
+                </button>
+            </div>
+            <div class="chat-footer-info">
+                <span id="msgCount">0 wiadomości</span>
+                <span>·</span>
+                <button class="clear-btn" onclick="clearHistory()">🗑️ Wyczyść czat</button>
+                <span>·</span>
+                <span>Historia: <strong id="storageStatus">LocalStorage</strong></span>
+                <span>·</span>
+                <span>API: <strong id="apiStatus">brak klucza</strong></span>
+                <span>·</span>
+                <button class="clear-btn" onclick="setWeatherApiKey()">🔑 API key</button>
+                <span>·</span>
+                <button class="clear-btn" onclick="clearWeatherApiKey()">Usuń API</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2>🚀 Kluczowe Funkcje</h2>
+            <p>Inteligentna analiza pogody połączona z praktycznym doradztwem modowym.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Interaktywny Czat</h3>
+                <p>Interfejs czatu z animacją pisania, historią wiadomości i przyciskami szybkiego wyboru.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌡️</div>
+                <h3>Analiza Pogody</h3>
+                <p>Rozpoznawanie: temperatury, deszczu, śniegu, wiatru, mgły, upału, burzy i mrozu.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👔</div>
+                <h3>Rekomendacje Ubioru</h3>
+                <p>Kompletna stylizacja: kurtka, warstwy, spodnie, buty, dodatki — dostosowana do pogody.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Historia Rozmów</h3>
+                <p>Czat zapisywany w LocalStorage — historia zachowana po zamknięciu przeglądarki.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <h3>Dark / Light Mode</h3>
+                <p>Przełącznik motywu jasnego i ciemnego, preferencja zapisywana w LocalStorage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Responsywny Design</h3>
+                <p>Pełna kompatybilność: desktop, tablet, smartphone — media queries CSS.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-section" id="tech">
+        <div class="tech-container">
+            <div class="section-header">
+                <h2>🛠️ Stack Technologiczny</h2>
+                <p>Projekt realizuje wszystkie obowiązkowe technologie ćwiczenia.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item"><span class="tech-icon">🌐</span><span>HTML5 — Semantyczna struktura</span></div>
+                <div class="tech-item"><span class="tech-icon">🎨</span><span>CSS3 — Glassmorphism, animacje</span></div>
+                <div class="tech-item"><span class="tech-icon">⚡</span><span>JavaScript Vanilla — Logika chatbota</span></div>
+                <div class="tech-item"><span class="tech-icon">🐙</span><span>Git + GitHub — Kontrola wersji</span></div>
+                <div class="tech-item"><span class="tech-icon">📱</span><span>Responsive Design — Media queries</span></div>
+                <div class="tech-item"><span class="tech-icon">💾</span><span>LocalStorage — Zapis historii</span></div>
+                <div class="tech-item"><span class="tech-icon">🌤️</span><span>OpenWeather API — Pogoda live przez Fetch API</span></div>
+                <div class="tech-item"><span class="tech-icon">🚀</span><span>GitHub Pages — Deployment</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Section -->
+    <section class="github-section" id="github">
+        <div class="github-card">
+            <div class="github-info">
+                <h2>📁 Repozytorium GitHub</h2>
+                <p>Projekt zawiera kompletną historię commitów, tablicę projektową oraz dokumentację techniczną.</p>
+                <div class="github-stats">
+                    <div class="stat"><div class="stat-value">8+</div><div class="stat-label">Commitów</div></div>
+                    <div class="stat"><div class="stat-value">MIT</div><div class="stat-label">Licencja</div></div>
+                    <div class="stat"><div class="stat-value">100%</div><div class="stat-label">Open Source</div></div>
+                </div>
+                <div class="github-actions">
+                    <a href="https://github.com/TWOJ-LOGIN/weather-chatbot" class="btn-primary" target="_blank">⭐ GitHub Repo</a>
+                    <a href="#" class="btn-secondary">📖 README.md</a>
+                </div>
+            </div>
+            <div class="github-preview">
+                <div class="code-line"><span class="line-num">1</span><span class="code-comment"># weather-chatbot/</span></div>
+                <div class="code-line"><span class="line-num">2</span></div>
+                <div class="code-line"><span class="line-num">3</span><span class="code-keyword">weather-chatbot/</span></div>
+                <div class="code-line"><span class="line-num">4</span>  ├── <span class="code-var">index.html</span>   <span class="code-comment"># Struktura HTML</span></div>
+                <div class="code-line"><span class="line-num">5</span>  ├── <span class="code-var">style.css</span>    <span class="code-comment"># Style + animacje</span></div>
+                <div class="code-line"><span class="line-num">6</span>  ├── <span class="code-var">script.js</span>    <span class="code-comment"># Logika JS</span></div>
+                <div class="code-line"><span class="line-num">7</span>  ├── <span class="code-var">README.md</span>    <span class="code-comment"># Dokumentacja</span></div>
+                <div class="code-line"><span class="line-num">8</span>  ├── <span class="code-var">.gitignore</span>   <span class="code-comment"># Wykluczone pliki</span></div>
+                <div class="code-line"><span class="line-num">9</span>  └── <span class="code-keyword">assets/</span>      <span class="code-comment"># Zasoby graficzne</span></div>
+                <div class="code-line"><span class="line-num">10</span>     ├── <span class="code-var">bot.png</span></div>
+                <div class="code-line"><span class="line-num">11</span>     ├── <span class="code-var">background.jpg</span></div>
+                <div class="code-line"><span class="line-num">12</span>     └── <span class="code-keyword">icons/</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon">🌤️</div>
+                Weather AI Assistant
+            </div>
+            <div class="footer-links">
+                <a href="#chatbot">Chatbot</a>
+                <a href="#features">Funkcje</a>
+                <a href="#tech">Technologie</a>
+                <a href="#github">GitHub</a>
+            </div>
+            <p class="footer-copy">
+                © 2026 Weather AI Assistant — Projekt edukacyjny<br>
+                Ćwiczenia Techniczne — GitHub + Repozytorium + Projekt AI Chatbot WWW
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
