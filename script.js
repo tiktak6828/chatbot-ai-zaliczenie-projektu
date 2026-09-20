@@ -40,6 +40,7 @@ function getCurrentTime() {
 function sendMessage() {
     const input   = document.getElementById('chatInput');
     const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn.disabled) return;
     const text    = input.value.trim();
 
     if (!text) return;
@@ -151,6 +152,7 @@ function hideQuickButtons() {
 
 // ===== SZYBKIE WYSYŁANIE (klik na chip) =====
 function quickSend(text) {
+    if (document.getElementById('sendBtn').disabled) return;
     const input = document.getElementById('chatInput');
     input.value = text;
     sendMessage();
