@@ -38,6 +38,9 @@ Najprościej otworzyć plik `index.html` w przeglądarce.
 
 Opcjonalnie można użyć lokalnego serwera w VS Code, np. rozszerzenia **Live Server**.
 
+Test wysyłania wiadomości można uruchomić przez `node --test tests/send-message.test.js`
+(Node.js 18+). Nie wymaga instalowania dodatkowych pakietów.
+
 ## OpenWeather API
 
 Projekt obsługuje API bez wpisywania klucza do kodu źródłowego.
